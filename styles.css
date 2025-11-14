@@ -1,4 +1,4 @@
-        /* --- CSS VARIABLES & RESET --- */
+/* --- CSS VARIABLES & RESET --- */
         :root {
             --bg-color: #0a0a0a;
             --card-bg: rgba(255, 255, 255, 0.05);
@@ -7,6 +7,7 @@
             --accent-start: #00c6ff; /* Cyan for Marine/Aqua */
             --accent-end: #9d00ff;   /* Purple for Dynamic/Sales */
             --font-main: 'Outfit', sans-serif;
+            --nav-height: 72px; /* reserve vertical space for fixed nav */
         }
 
         * {
@@ -21,6 +22,7 @@
             font-family: var(--font-main);
             line-height: 1.6;
             overflow-x: hidden;
+            padding-top: var(--nav-height); /* prevent nav from overlapping page content */
         }
 
         /* --- ANIMATED BACKGROUND --- */
@@ -76,7 +78,8 @@
             position: fixed;
             top: 0;
             width: 100%;
-            padding: 20px 0;
+            height: var(--nav-height); /* explicit height to match body padding */
+            padding: 12px 0; /* adjusted so total nav height is consistent */
             background: rgba(10, 10, 10, 0.8);
             backdrop-filter: blur(10px);
             z-index: 100;
@@ -114,6 +117,26 @@
             justify-content: center;
             text-align: center;
             padding-top: 60px;
+        }
+
+        .profile-pic-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-end);
+            transition: all 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 60px rgba(0, 217, 255, 0.7);
         }
 
         .hero h1 {
